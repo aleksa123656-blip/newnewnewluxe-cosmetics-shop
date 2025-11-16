@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe Cosmetics - Премиальная косметика</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <h1>✨ Luxe Cosmetics</h1>
+            <p>Премиальная косметика для настоящих ценителей</p>
+        </header>
+
+        <!-- Приветственная секция -->
+        <section class="welcome-section">
+            <h2>🎉 Добро пожаловать в наш магазин!</h2>
+            <p>Мы рады приветствовать вас в мире роскошной косметики. Здесь вы найдете только лучшие продукты от ведущих брендов.</p>
+            
+            <div class="instructions">
+                <h3>📋 Как пользоваться магазином:</h3>
+                <div class="instruction-item">
+                    <div class="instruction-number">1</div>
+                    <div>Выбирайте товары из каталога ниже</div>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-number">2</div>
+                    <div>Нажимайте "В корзину" для добавления товаров</div>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-number">3</div>
+                    <div>Переходите в корзину для оформления заказа</div>
+                </div>
+                <div class="instruction-item">
+                    <div class="instruction-number">4</div>
+                    <div>Следите за акциями и новинками!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Фильтры и поиск -->
+        <section class="filters-section">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="🔍 Поиск товаров...">
+            </div>
+            <div class="categories-filter">
+                <button class="category-btn active" data-category="all">Все товары</button>
+                <button class="category-btn" data-category="Уход за кожей">Уход за кожей</button>
+                <button class="category-btn" data-category="Макияж">Макияж</button>
+            </div>
+        </section>
+
+        <!-- Сетка товаров -->
+        <section class="products-section">
+            <h3>🛍️ Наш каталог</h3>
+            <div id="products-container" class="products-grid">
+                <!-- Товары загружаются через JavaScript -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Кнопка корзины -->
+    <div class="cart-floating-btn" onclick="openCartModal()">
+        🛒 <span id="cart-count">0</span>
+    </div>
+
+    <!-- Модальное окно корзины -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Ваша корзина</h2>
+                <span class="close" onclick="closeCartModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cart-items">
+                    <!-- Товары корзины -->
+                </div>
+                <div class="cart-total">
+                    <strong>Итого: <span id="cart-total-price">0</span> ₽</strong>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCartModal()">Продолжить покупки</button>
+                <button class="btn btn-primary" onclick="checkout()">Оформить заказ</button>
+                <button class="btn btn-danger" onclick="clearCart()">Очистить корзину</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
